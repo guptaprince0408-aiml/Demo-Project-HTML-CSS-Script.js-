@@ -1,0 +1,98 @@
+@font-face{font-family:Japanese;src:url("fonts/Japanese.otf")}
+@font-face{font-family:NotoSansGujarati;src:url('fonts/NotoSansGujarati-Regular.ttf')}
+@font-face{font-family:NotoSansMalayalam;src:url('fonts/NotoSansMalayalam-Regular.ttf')}
+@font-face{font-family:NotoNaskhArabic;src:url('fonts/NotoNaskhArabic-Regular.ttf')}
+@font-face{font-family:NotoSansOriya;src:url('fonts/NotoSansOriya-Regular.ttf')}
+@font-face{font-family:NotoSansGurmukhi;src:url('fonts/NotoSansGurmukhi-Regular.ttf')}
+@font-face{font-family:NotoSansBengali;src:url('fonts/NotoSansBengali-Regular.ttf')}
+@font-face{font-family:NotoSansKannada;src:url('fonts/NotoSansKannada-Regular.ttf')}
+@font-face{font-family:NotoSerifDevanagari;src:url('fonts/NotoSerifDevanagari-Regular.ttf')}
+@font-face{font-family:NotoSansTamil;src:url('fonts/NotoSansTamil-Regular.ttf')}
+@font-face{font-family:NotoSansTelugu;src:url('fonts/NotoSansTelugu-Regular.ttf')}
+:root{--plum:#3a0519;--wine:#670d30;--rose:#a53861;--pink:#ee89ad;--cream:#ffe1dd}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;padding:140px 4% 38px;
+  text-align:center;color:var(--cream);
+  background:radial-gradient(ellipse at 50% 26%,#600d2e77,transparent 65%),var(--plum);
+  font-family:Georgia,'Times New Roman',serif
+}
+.defs{position:absolute;width:0;height:0}
+main{
+  position:relative;margin:auto;max-width:1160px;
+  border:1px solid var(--pink);outline:1px solid var(--rose);outline-offset:6px;
+  padding:54px 8% 40px;padding-inline:min(8%,95px)
+}
+main:before{content:'';position:absolute;inset:6px;border:1px solid var(--rose);pointer-events:none}
+.ornaments svg{position:absolute;width:min(17%,174px);color:#df7396;pointer-events:none}
+.ornaments :nth-child(1){top:6px;left:6px}
+.ornaments :nth-child(2){top:6px;right:6px;transform:scaleX(-1)}
+.ornaments :nth-child(3){bottom:6px;left:6px;transform:scaleY(-1)}
+.ornaments :nth-child(4){bottom:6px;right:6px;transform:rotate(180deg)}
+.cat{position:absolute;width:180px;left:33%;top:-117px;transform:translateX(-50%);color:var(--pink)}
+.eyes,.tail{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+.tail{transform-origin:90% 20%;animation:flick 8s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.06)}}
+@keyframes flick{0%,65%,85%,100%{transform:rotate(0)}73%{transform:rotate(10deg)}79%{transform:rotate(-4deg)}}
+[lang=sa]{font-family:NotoSerifDevanagari,serif}
+h1{display:flex;justify-content:center;align-items:center;gap:2vw;margin:0;color:#ffc4d2;font-weight:400;
+ font-size:clamp(30px,4.2vw,56px);line-height:1.45;text-shadow:0 2px 18px #ee89ad26}
+h1 svg{width:15%;color:var(--pink)}
+h1 svg:last-child{transform:scaleX(-1)}
+button{cursor:pointer;color:inherit;font:inherit;transition:background-color .2s,transform .2s,border-color .2s}
+button:focus-visible{outline:3px solid #ffebce;outline-offset:4px}
+#note,#grid button,#other{
+ position:relative;background:linear-gradient(135deg,#a538612f,transparent),var(--wine);
+ border:1px solid #c1557a;border-radius:9px;box-shadow:0 4px 8px #23020f45,inset 0 0 14px #47081c33
+}
+#note{display:flex;align-items:center;justify-content:center;gap:17px;margin:22px auto 0;
+ width:min(334px,100%);min-height:90px;font-size:29px;font-style:italic;
+ border-color:var(--pink);background-color:#81173e;transition:min-height .35s,background-color .3s}
+#note:before{content:'';position:absolute;inset:5px;border:1px solid #ee89ad91;border-radius:5px}
+#note svg{width:50px;transform:rotate(-9deg)}
+#note[aria-expanded=true]{min-height:128px;background-color:#96284e;font-style:normal}
+#note[aria-expanded=true] svg{display:none}
+#note span{animation:unfold .35s ease-out}
+@keyframes unfold{from{opacity:0;transform:perspective(250px) rotateX(-75deg)}}
+p{font-size:clamp(19px,2vw,26px);line-height:1.7;margin:26px auto;color:#ffb6cc;text-wrap:balance}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:15px 18px}
+#grid button{min-height:68px;padding:10px 12px;font-size:clamp(18px,1.65vw,23px);overflow-wrap:anywhere}
+#grid button:before,#grid button:after{content:'✦';position:absolute;font:11px Georgia;color:#ee89ada1}
+#grid button:before{top:4px;left:6px}
+#grid button:after{bottom:4px;right:6px}
+#grid button.translated,#other.translated{
+ font:18px/1.65 Georgia,NotoSerifDevanagari,NotoSansBengali,NotoSansGujarati,NotoSansKannada,NotoNaskhArabic,NotoSansMalayalam,NotoSansOriya,NotoSansGurmukhi,NotoSansTamil,NotoSansTelugu,serif;
+ background-color:#902449;border-color:var(--pink);color:#fff4ed
+}
+#grid button[dir=rtl]{font-size:23px}
+footer{margin:28px auto 0;display:flex;align-items:center;justify-content:center;gap:24px}
+.picker{position:relative;width:220px}
+#other,#more,#choices button{font-size:18px;padding:12px;min-height:48px}
+#other,#choices button{width:100%}
+#other:not(.translated):after{content:'⌃';margin-left:10px;color:var(--pink)}
+#more,#choices button{background:none;border:0;color:#ffb0ca}
+#choices{position:absolute;bottom:calc(100% + 9px);width:100%;background:#510a24;border:1px solid var(--pink);border-radius:9px;box-shadow:0 8px 22px #23020f}
+@media(hover:hover){
+ #grid button:hover,#note:hover,#other:hover,#choices button:hover{background-color:#8f2047;transform:translateY(-2px);border-color:#ffb3ce}
+ #more:hover{text-decoration:underline}
+}
+@media(max-width:940px){
+ main{padding-inline:6%}#grid{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ body{padding:116px 5% 26px}
+ main{padding:50px 6% 25px}
+ .cat{width:144px;top:-94px;left:37%}
+ h1{font-size:7vw}h1 svg{width:9%}
+ #note{font-size:23px;min-height:75px;margin-top:15px;gap:11px}
+ #note svg{width:40px}
+ p{margin:20px auto}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #grid button{padding:12px 6px}
+ #grid button.translated{font-size:16px}
+ footer{flex-direction:column;gap:4px;margin-top:20px}
+}
+@media(max-width:355px){#grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#grid button[lang="ja"]{font-family:Japanese,sans-serif}
